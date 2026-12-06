@@ -1,0 +1,22 @@
+{
+  "H": 610809,
+  "suffix_clock": 1096154,
+  "budget": 250500,
+  "max_evens": 18491,
+  "record_power": 1024,
+  "forward_prefix_cap": 1024,
+  "lookup_bits": 17,
+  "count_pairs": 18492,
+  "smallest_record_odds": 1751,
+  "largest_record_odds": 33362,
+  "interval_starts": 85497762,
+  "past_lookup": 2758348,
+  "largest_prefix_examined": 352,
+  "first_longest_row": [
+    11483,
+    21381,
+    5192
+  ],
+  "survivors": [],
+  "histogram_sha256": "a02ed3ee1fc5c0db97708bf5a1b23c785c3f2c1a0b68b61a516b5dafbc0f6673"
+}

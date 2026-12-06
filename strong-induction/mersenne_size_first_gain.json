@@ -1,0 +1,15 @@
+{
+  "H": 610809,
+  "gain_numerator": 81,
+  "gain_denominator": 64,
+  "even_cap": 18491,
+  "count_pairs": 18492,
+  "largest_record_odds": 31612,
+  "interval_starts": 97442778,
+  "surviving_lookup": 3143641,
+  "exact_replays": 20,
+  "largest_prefix_screen": 360,
+  "crossings": [],
+  "forward_prefix_cap": 512,
+  "lookup_bits": 16
+}

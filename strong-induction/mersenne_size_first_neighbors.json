@@ -1,0 +1,41 @@
+[
+  {
+    "initial": 1,
+    "depth": 1024,
+    "core_switched": false,
+    "ordinary_inverse_odds": 1024,
+    "ordinary_inverse_steps": 2375,
+    "final_reverse_odds": 224000,
+    "precision": 225026,
+    "agreement_with_initial": 1025,
+    "least_residue_bits": 356658,
+    "residue_bytes_sha256": "a17e6c17afd314112fe6bb3fbbf2595c18ac486d424fc30ce63030cda12c1c19",
+    "positive_members_have_128b_below_q": true
+  },
+  {
+    "initial": 2,
+    "depth": 6,
+    "core_switched": true,
+    "ordinary_inverse_odds": 6,
+    "ordinary_inverse_steps": 11,
+    "final_reverse_odds": 224000,
+    "precision": 224008,
+    "agreement_with_initial": 7,
+    "least_residue_bits": 355044,
+    "residue_bytes_sha256": "bb830e3d3704a26ea92cc3857a2ec32f4f20653df2d94b86eef7ca03fc012af2",
+    "positive_members_have_128b_below_q": true
+  },
+  {
+    "initial": 2,
+    "depth": 8,
+    "core_switched": true,
+    "ordinary_inverse_odds": 8,
+    "ordinary_inverse_steps": 14,
+    "final_reverse_odds": 610850,
+    "precision": 610860,
+    "agreement_with_initial": 8,
+    "least_residue_bits": 968191,
+    "residue_bytes_sha256": "8a2e2d1e468ddd1423c246e235f07204386953a950c8b54d8b21f7935f95c165",
+    "positive_members_have_128b_below_q": true
+  }
+]

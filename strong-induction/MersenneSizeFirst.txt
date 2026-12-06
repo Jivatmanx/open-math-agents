@@ -1,0 +1,244 @@
+All parity words at the translated 127299 Mersenne suffix
+========================================================
+
+T is the shortcut Collatz map. A proper visitor is an ordinary path from
+3b with 0<b<q and b=1 modulo 6. Licensing it requires G(b). The smaller
+tripling prior at q supplies G(b) => G(3b) at these cofactors. Its previously
+proved cutoff supplies G(n) if 128n<q.
+
+1. The benchmark
+----------------
+
+Put H=610809, J=H+1, h=2+2*3^H, U=(4^(3^H)-1)/3^J, M=3q=4*3^J*U+3.
+Let c=3^1273*2^126026-1 and t=1096154. The first 1273 steps of
+2^127299-1 are odd. The resulting c lands at 5 at clock t with 610811 odd
+departures. This follows by exact replay. A block of l steps on a residue
+x mod 2^l with p odds gives T^l(x+2^l*n)=T^l(x)+3^p*n, by induction on l.
+The supplied checker uses 14-bit blocks. The independent replay uses 8.
+Consequently X=c+2^(t+1)*U reaches T(M)=5+2*3^(J+1)*U. X is 10 modulo 81.
+
+With k odd and E even departures from 3b to X, let g=3^k/2^(k+E). Then
+
+    X+1 <= g*(3b+2^E).
+
+In x+1 coordinates an odd step multiplies by 3/2 and an even step halves
+and adds 1/2. After dividing by accumulated gain, the jth even contributes
+at most 2^(j-1), because each earlier odd multiplies that contribution
+by 2/3. Summing gives the displayed bound. Since q and b are both 1 mod 6,
+3b+1 < 4*3^J*U. With k<=K=250500 this implies
+
+    X+1 < (3/2)^K * (4*3^J*U/2^E + 1).
+
+This upper bound decreases with E. At E0=18492 exact integer comparison
+gives 2^(t+K+E0-1)>3^(J+K). The difference is at least one, and
+4U>2^E0*3^K. Substitution contradicts X+1>2^(t+1)*U. Hence E<=18491.
+In this budget 3b+2^E<8*3^J*U, so g>2^(t-2)/3^J>2^128041.
+
+The exact maximum of g over *all* paths traced backwards from this X with
+at most 18491 evens, with no cap on odds, is 81/64. For attainment,
+T^6(64n+7)=81n+10 with word OOOEOE, and X=10 mod 81.
+
+To prove the upper bound, take the first reverse crossing of g>Q=81/64.
+For k odds, E evens and r=k+E at a first crossing,
+
+    Q < 3^k/2^r <= 3Q/2.
+
+There is one k per E, because increasing k at fixed E multiplies the
+gain by 3/2. Read this stopped word forward from its initial state z to X.
+Every nonempty forward prefix has gain greater than one. Its gain is the
+final reverse gain divided by the gain of a strictly earlier reverse prefix.
+If G_i is the forward gain through time i, with G_0=1, the affine recurrence
+gives
+
+    X/g - z = sum over odd departures at i of 1/(3 G_i) <= k/3.
+
+Thus z=floor(2^r X/3^k)-j for some 0<=j<=floor(k/3). If x is the
+representative of X mod 3^k, using x in this floor gives exactly the same
+low r bits of z. These determine each of the first r parities. Any survivor
+can also be exactly replayed against x, since increasing x by 3^k
+increases the candidate start by 2^r. Both checks are lossless.
+
+check_size_first_independent.py computes X mod 3^31612 using only modular
+powering. If U_i=(4^(3^i)-1)/3^(i+1), cubing gives U_(i+1)=U_i mod 3^(i+1).
+At precision p<=J it suffices to use U_(p-1). The checker tests all 18492
+count pairs, amounting to 97442778 starts in the floor intervals. It first
+checks every prefix through 16 steps, then checks in blocks of eight. A
+failed sampled condition is sufficient for rejection. All 20 candidates
+requiring exact word checks fail. The largest sampled clock is 360.
+
+check_size_first_record.py independently excludes the necessary crossing
+of 2^1024 in x+1 coordinates. At its first reverse crossing the difference
+between 2^r*(X+1)/3^k and z+1 is a sum over reverse evens at clock j of
+g_j/g_r. Each such term is below 1/2, since g_j=g_(j-1)/2 and g_(j-1)<=Q.
+The floor interval has floor(E/2)+1 starts. At E=0 its single start is
+exact. This gives 85497762 starts, all rejected by forward clock 352.
+It uses an independent ternary logarithm calculation. The ledgers are
+mersenne_size_first_gain.json and mersenne_size_first_record.json.
+
+The exact-maximum calculation depends only on the first 31612 ternary
+digits of X. All inequalities hold also for U_m>=U. Thus the same negative
+answer for this suffix and budget holds on m=1 mod 3^31612. This argument
+leaves the unrestricted existence question at m=1 open.
+
+2. An all-clock open cover
+-------------------------
+
+Fix this H. For every positive multiplier m put h_m=2+2*m*3^H,
+U_m=(4^(m*3^H)-1)/3^J, M_m=3q_m=4*3^J*U_m+3, and Y_m=T(M_m)=6*3^J*U_m+5.
+We have q_m=1 mod 6. For distinct m,m' the lifting-the-exponent identity
+v3(U_m-U_m')=v3(m-m') shows that the multiplier map permutes all residue
+classes at every ternary precision and extends to an isometry onto Z_3.
+
+Suppose a proper visitor reaches Y_m in r steps with p<=J odd departures.
+Subtract 2^(r+1)*3^(J+1-p)*U_m from its starting value 3b. Affine lifting
+on the signed integers gives a start gamma with the identical parity word
+landing at 5. Gamma is positive since nonpositive inputs stay nonpositive,
+and it is divisible by three. The inequalities
+
+    3b=gamma+2^(r+1)*3^(J+1-p)*U_m < 4*3^J*U_m+3,
+    gamma>=3,   3^p*gamma<=5*2^r
+
+give 2^r<2*3^(p-1) and gamma<10/3. Thus gamma=3. Its unique arrival at
+5 is its first step. Its lifted input is M_m itself, contradicting 3b<M_m.
+So every proper visitor has at least J+1 odds. Cut immediately before the
+first of its last J+1 odd departures. With t the suffix length, the cut
+state has the form X_c=c+2^(t+1)*U_m with c positive and odd,
+T^t(c)=5 and 3^(J+1)*c<=5*2^t. Each c has just one such t because
+the path after 5 is 8,4,2,1,2,1,... .
+
+There are J+2=610812 odd departures through the first 1 from c. The
+first-hit census gives at most 358 for every start <=N=223910979,
+first attained at 169941673. Thus c>N. A standalone C audit is supplied.
+It computes each first-hit count by reaching a previous smaller input and
+has explicit overflow and termination guards.
+
+Write M=M_m. The suffix bound gives
+
+    10X_c-3cM = c+(20*2^t-12c*3^J)*U_m > 0.
+
+In particular X_c>M. Take the first visit to X_c from 3b. All inputs
+on that segment exceed 1 and it has no repetition. The finite-path
+residue bound gives rho<4/3, where rho is the product of 1+1/(3x) over
+its odd departures. Hence its gain is X_c/(3b*rho)>9c/40.
+See Nikzad, Frinkle and Bagherzadeh, On Bounds for Reciprocal Sums and
+Residues in Collatz Orbits, https://hexagonmath.org/2611.00033v1 .
+An elementary local substitute is given below.
+
+Read words in reverse from X_c and stop on first crossing 9c/40. This
+set of words is prefix-free. A word of length r with k odds requires
+one residue class of X_c modulo 3^k, by integer inversion. Since the
+coefficient of U_m is a power of two and U_m permutes the trits, this is
+one multiplier cylinder of Haar measure 3^(-k). Give the letters O,E
+probabilities 3/4,1/4. A stopped word has binary weight 3^k/4^r and
+
+    3^(-k) = (3^k/4^r)/(3^k/2^r)^2.
+
+The weights sum to at most one. For this particular core the open cover
+therefore has measure at most (40/(9c))^2. Sum over the odd c>N. Since
+N is odd, the decreasing integral bound gives
+sum_(j>=1) 1/(N+2j)^2 < 1/(2N). Consequently
+
+    Haar measure of the explicit open cover < 800/(81N) < 25/N.
+
+This covers every proper visitor, including those whose lower cofactor
+has yet to be licensed. It is a statement about an open set in Z_3.
+
+3. A licensed subprogression in every cylinder
+---------------------------------------------
+
+Use the actual odd core c of section 1. Its alternative c'=4c+1 has
+clock t+2 and exactly the same odd count, since T^3(4c+1)=T(c) with one
+odd departure on each side. Its translated state is 4X_c+1. At least
+one translate is a unit modulo 3. For any prescribed m=m_* mod 3^n pick
+a positive representative and use a unit translate there. Denote the
+selected core and clock again by c,t.
+
+For an odd unit x there is a j=1,2,3 or 4 with 2^j*x equal to 4 or 7
+modulo 9. For x=1,2,4,5,7,8 modulo 9, respectively, one may take
+j=2,1,2,3,4,1. Its positive odd-unit predecessor is (2^j*x-1)/3 and
+reaches x after j steps. Choose n moves at the representative. Writing
+r for their total length, the end of this inverse path is
+
+    Z=(2^r*(c+2^(t+1)*U_m)-F)/3^n,
+
+where F is fixed and nonnegative. In adding the next inverse of length j,
+replace F by 2^j*F+3^i after i moves. These divisions stay integral on
+the initial cylinder. The final unit condition can vary with the next
+trit and will be explicitly imposed.
+
+Take s>=2 so large that
+
+    128*2^s * (2^r*(c+2^(t+1))+3^n) < 4*3^(J+n+s).
+
+Such an s exists by geometric growth. Pick v0=4*2^(-s) mod 9. Impose
+Z=3^s*v0-1 modulo 3^(s+2). This specifies one cylinder in U_m modulo
+3^(n+s+2) and agrees with the original n trits. The coefficient 2^(r+t+1)
+is invertible, and the multiplier map is onto at every precision. This
+therefore specifies one full subprogression of multipliers at any depth.
+These congruences do not require U_m to be linear in m at high precision.
+
+For each positive member, v=(Z+1)/3^s is a positive integer and
+b=(2^s*v-1)/3 is positive and 1 mod 6. All intermediate inverse states
+are positive since they are integer predecessors of positive states
+under the indicated branches. As U_m>=1 and F>=0,
+
+    Z+1 <= (2^r*(c+2^(t+1))+3^n)*U_m/3^n.
+
+The choice of s gives 128b<q_m. First apply the direct cutoff to get
+G(b), then license G(3b). Its ordinary path is 3b -> Z in s odds,
+Z -> X_c in r shortcuts, and X_c -> Y_m in t. This proves G(3q_m)
+under its own smaller-tripling prior at each member. The stopped word
+is fixed on any constructed subprogression and the corresponding full
+parameter cylinder lies inside the open cover in section 2.
+
+In fact the construction only needs the two cores c and 4c+1. The union
+of their two stopped-word covers has measure less than
+(40/9)^2*(1+1/16)/c^2 < 21/c^2 < 2^(-256081). It still contains a
+licensed subprogression in every cylinder. Iterating the core switch
+before starting gives arbitrarily small such upper bounds at this same H.
+
+Replaying the supplied n=1024 neighbor gives r=2375 and s=224000.
+It has 225024 prefix odds and v3(m0-1)=1025. Its residue modulo 3^225026
+has 356658 binary digits. SHA-256 of its shortest big-endian encoding is
+a17e6c17afd314112fe6bb3fbbf2595c18ac486d424fc30ce63030cda12c1c19.
+The checker also verifies a cylinder requiring the core switch and
+a cylinder of precision 610860, beyond the linear regime.
+
+4. Elementary local residue bound for section 2
+------------------------------------------------
+
+A simple positive trajectory contains at most 6*N^(39/40) states <=N.
+Take a=floor(log2 N). Ignore the final a states of that trajectory. For
+any remaining state x<=N its a-step image is unique among these states.
+If its a-step word has p<=3a/5 odds, its image is at most
+3^p*x/2^a+(3/2)^p-1 < 3*3^(3a/5). To see the additive estimate, place
+all halvings before the odds to maximize the affine constant. There are
+at most twice as many remaining states as high-odd parity words since
+each word fixes one class modulo 2^a. The number of these words is at
+most ((5/2)/(3/2)^(3/5))^a by summing binomial weights (3/2)^p.
+Both 3^(3/5) and (5/2)/(3/2)^(3/5) are less than 2^(39/40).
+Adding back a yields the claimed bound. It also holds for a trajectory
+shorter than a.
+
+Divide inputs >=B into [2^i B,2^(i+1) B). The sum of 1/(3x) over them
+is at most 240*B^(-1/40), since 2*2^(39/40)/(1-2^(-1/40))<240. Before
+the first arrival at X_c, take the last state <=M. Its next state exceeds
+M, so all departure states in this last segment exceed (2M-1)/3, which
+is >2^400 already for H>=5. Thus log(rho)<=240/1024<log(4/3) on this
+segment. Its starting value is <=M, so its gain exceeds 9c/40 as required.
+
+Reproduction
+------------
+
+Run python check_size_first_independent.py for the sharp bound and
+python check_size_first_record.py for the second method and core replay.
+Run python check_size_first_multipliers.py to reproduce the three positive
+parameter cylinders. The optional python-flint package accelerates arithmetic.
+The exact outputs are in the three mersenne_size_first_*.json files.
+Compile mixed_first_hit_audit.c with -O3 -DSTANDALONE and run the resulting
+binary with argument 223910979. Expected output is
+358 169941673 -122 63728127. The two last entries are the minimum of
+total shortcuts minus twice first-hit odds, and its first attaining input.
+CollatzSizeFirst.lean checks the forward interval, the attaining word,
+the core switch and the integer comparison 10X_c>3cM. Enumerations,
+Haar measure and density are justified separately above.
