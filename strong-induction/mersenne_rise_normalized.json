@@ -1,0 +1,20 @@
+{
+  "H": 610809,
+  "target": "X_(3^H+1)",
+  "gap_minimum_for_original_test": 5,
+  "original_deadline": 373087634489,
+  "complete_exclusion_clock": 4194304,
+  "target_odd_departures_at_complete_clock": 2098366,
+  "even_count_gap_ceiling": 1047969,
+  "intercept_gap_ceiling": 273973,
+  "restricted_exclusions": [
+    {"clock": 16777216, "gap_minimum": 1, "gap_maximum": 12000},
+    {"clock": 33554432, "gap_minimum": 1, "gap_maximum": 16000}
+  ],
+  "original_deadline_status": "undecided",
+  "replay_from_strong_induction": [
+    "python check_quadratic_exclusion.py 610809 4194304",
+    "python unit32_h90.py --H 610809 --sieve --clock 16777216 --width 12000",
+    "python unit32_h90.py --H 610809 --sieve --clock 33554432 --width 16000"
+  ]
+}

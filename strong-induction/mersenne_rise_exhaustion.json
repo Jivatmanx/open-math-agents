@@ -1,0 +1,91 @@
+{
+  "H": 610809,
+  "exponent_precision": 610845,
+  "binary_fraction_bits": 128,
+  "first_streamed_index": 32,
+  "two_rows": 1221618,
+  "two_interval_candidates": 1,
+  "two_survivors": [
+    {
+      "i": 2,
+      "a": 3,
+      "d_bits": 968110,
+      "d_hex_sha256": "14b40f000d87101dbc8d0ec462ca53f7116dbf01e13279ce4f5692a44688d4d9",
+      "ell": 610815,
+      "u_mod_9": 1,
+      "two_to_ell_u_mod_9": 8,
+      "ternary_lift_precisions": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072,
+        262144,
+        524288,
+        610812
+      ],
+      "passes_eligibility_residue": false,
+      "d_hex_file": "H610809-i2-a3-d.hex",
+      "passes_size": false,
+      "size_rejection": "ell <= d-2",
+      "terminal_mod_81": {
+        "virtual_scaled": 29,
+        "U": 16,
+        "four_to_D": 55,
+        "actual_scaled": 9
+      }
+    }
+  ],
+  "small_four_precision": 48,
+  "small_four_positive_candidates": [],
+  "four_interval_pairs": [
+    [
+      1,
+      610845,
+      610845
+    ],
+    [
+      1,
+      610846,
+      1
+    ],
+    [
+      1,
+      610846,
+      610846
+    ],
+    [
+      2,
+      610846,
+      1
+    ],
+    [
+      2,
+      610846,
+      610846
+    ]
+  ],
+  "four_exact_D_in_pair_order": [
+    "0",
+    "3^P-1",
+    "0",
+    "3^P-1",
+    "0"
+  ],
+  "four_positive_candidates": [],
+  "table_sha256": "8d0b94ed7f0992e94eccb8e614fb0ef9822d1116c680a196c81cdae8d96224c1",
+  "small_sha256": "756d18d65d0bba5943add9ac98eb14db1d86326142288575958c88e42fb67239"
+}
