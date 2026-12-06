@@ -1,0 +1,10 @@
+{
+  "count": 610811,
+  "t": 1114642,
+  "c_bits": 146532,
+  "c_hex_sha256": "16ea301b3cbfd84590e6e51e6932eca69f5f18677dff1a8bf663461dccf573df",
+  "word_sha256": "f31b12acb332ab23eb602e8e3b0d1b5efa2a8d557292ae8a4280172103b476af",
+  "look": 10,
+  "max_j": 10,
+  "late": false
+}

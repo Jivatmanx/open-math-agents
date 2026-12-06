@@ -1,0 +1,284 @@
+[
+  {
+    "stem": "mixed-greedy",
+    "t": 1425884,
+    "c_bits": 457774,
+    "actual_mod3": 0,
+    "prefix_odds_floor": 782567,
+    "wide_shortcuts": 32,
+    "wide_words": 1,
+    "wide_units": 0,
+    "bounded_d_through": 18446744073709551616,
+    "small_candidates": [],
+    "unrestricted_shortcuts": 10,
+    "unrestricted_words": 1,
+    "unrestricted_unit_words": 0,
+    "large_candidates": [],
+    "logarithm_checks": []
+  },
+  {
+    "stem": "mixed-roll7",
+    "t": 1135239,
+    "c_bits": 167129,
+    "actual_mod3": 2,
+    "prefix_odds_floor": 285706,
+    "wide_shortcuts": 32,
+    "wide_words": 11753,
+    "wide_units": 7856,
+    "bounded_d_through": 18446744073709551616,
+    "small_candidates": [],
+    "unrestricted_shortcuts": 10,
+    "unrestricted_words": 20,
+    "unrestricted_unit_words": 13,
+    "large_candidates": [],
+    "logarithm_checks": [
+      [
+        [],
+        0,
+        "925c3fefc9d1a30d05d2966b54febb5062f03460beaaa39d2967f6751092e838",
+        0
+      ],
+      [
+        [
+          3
+        ],
+        1,
+        "29eee77de5f4def6fe516379575b699baff85a1f5ba49770f9b089d673eae99a",
+        0
+      ],
+      [
+        [
+          3,
+          2
+        ],
+        1,
+        "8f2e18b9e3baed254b53659e336761c23be37089070d5e7c513a5ff029c8d3b7",
+        0
+      ],
+      [
+        [
+          3,
+          2,
+          2
+        ],
+        0,
+        "7125a8707ebc7fea1dacc64aaadc5d1dd821ca3422802ea16c3fee4c22905643",
+        0
+      ],
+      [
+        [
+          3,
+          2,
+          2,
+          3
+        ],
+        1,
+        "5cbeca37eca9b830dcc2cc0b2dad7560cab2cc08bca6635f66a0b9db6e60f509",
+        0
+      ],
+      [
+        [
+          3,
+          4
+        ],
+        0,
+        "2cd9708a52deacb68d7dba9550c56ef34cba5c8e12d4452681d6426a249e6925",
+        0
+      ],
+      [
+        [
+          3,
+          4,
+          1
+        ],
+        0,
+        "3e22471f2f35a10dca106902525769824056d87ab88e48eb3efe5c72466d64da",
+        0
+      ],
+      [
+        [
+          3,
+          4,
+          1,
+          1
+        ],
+        1,
+        "da8c0aed8df7d1f8c41025751ad227309e56a16ec7b68fd85f8efa1b7f4ab470",
+        0
+      ],
+      [
+        [
+          5
+        ],
+        0,
+        "82db604f81b15b8827603104290dd6a87d4e511c2a840353b00c26c7a6f233c0",
+        0
+      ],
+      [
+        [
+          5,
+          3
+        ],
+        1,
+        "b2470bab2fffd73ff9805e4fcee1cc0290fe9b2e0aa8db2e9ddaf1c11136e470",
+        0
+      ],
+      [
+        [
+          5,
+          3,
+          2
+        ],
+        1,
+        "0787f112b0d7f66656d2c76ed3250fffd405e74044d98df927d817d2636e2089",
+        0
+      ],
+      [
+        [
+          5,
+          5
+        ],
+        0,
+        "28b2ac862235128eb18191edd99f92c5b92bc1083b3bf0840c3585bcb1da7f76",
+        0
+      ],
+      [
+        [
+          9
+        ],
+        1,
+        "37de68e29a470779c43ee5a81625a1db24841924fe2194eaabd56018c754f252",
+        0
+      ]
+    ]
+  },
+  {
+    "stem": "mixed-roll10",
+    "t": 1114642,
+    "c_bits": 146532,
+    "actual_mod3": 1,
+    "prefix_odds_floor": 250495,
+    "wide_shortcuts": 32,
+    "wide_words": 9216,
+    "wide_units": 6146,
+    "bounded_d_through": 18446744073709551616,
+    "small_candidates": [],
+    "unrestricted_shortcuts": 10,
+    "unrestricted_words": 17,
+    "unrestricted_unit_words": 12,
+    "large_candidates": [],
+    "logarithm_checks": [
+      [
+        [],
+        1,
+        "04236d6e5a350993b2b2701773886b685ec764d8f1133e0d14813e297ef3385c",
+        0
+      ],
+      [
+        [
+          4
+        ],
+        1,
+        "37fec0e29109c78ad6aae96d7bc9b27130333ae3668ace436c286db818a12dbc",
+        0
+      ],
+      [
+        [
+          4,
+          2
+        ],
+        1,
+        "96cc7b09b0405a5b5c241ae93f7bbf1b5798b89094c39e8e76b29bb9275c6851",
+        0
+      ],
+      [
+        [
+          4,
+          2,
+          2
+        ],
+        0,
+        "9a0625ce8b3212bb1cb22fb2b4fa94cafccee528d825d9b3a79f565a3113900a",
+        0
+      ],
+      [
+        [
+          4,
+          2,
+          2,
+          1
+        ],
+        0,
+        "6d2b75ae643c12fca07450509dd3aa6099239e6d522fcf21b3c86288c692692a",
+        0
+      ],
+      [
+        [
+          4,
+          2,
+          2,
+          1,
+          1
+        ],
+        1,
+        "bf0e6555d3c5d3153eaf93ef842d5041bacf0ca37d54a0db2cea3718dd2f9de5",
+        0
+      ],
+      [
+        [
+          4,
+          4
+        ],
+        0,
+        "9658b4100a1ba53f507ea5ffb38f493c67528b9c7f2b6872eaf5507ecc46b661",
+        0
+      ],
+      [
+        [
+          4,
+          4,
+          1
+        ],
+        0,
+        "a61fddeed8d11935f2b5f82c52deb702f9c04efba22f5d18f53f890258c5c9e1",
+        0
+      ],
+      [
+        [
+          4,
+          4,
+          1,
+          1
+        ],
+        0,
+        "adcbbed279d6ffcc02ae8de41687e78acf21d948c630358956de44114ed5ecef",
+        0
+      ],
+      [
+        [
+          6
+        ],
+        0,
+        "19bd0e80fa2a700cfb8015e26682f02fe7a8962e1aa5ca9374c0781b2e91984e",
+        0
+      ],
+      [
+        [
+          6,
+          3
+        ],
+        1,
+        "5776d8637999b1a5173f502e6957faca032605767de815cb849e53565f0efebb",
+        0
+      ],
+      [
+        [
+          10
+        ],
+        1,
+        "7bb1932b4fbece7384c73c05d4b785c0bc21f80ba74fd1500e6dfb153ab7e42a",
+        0
+      ]
+    ]
+  }
+]

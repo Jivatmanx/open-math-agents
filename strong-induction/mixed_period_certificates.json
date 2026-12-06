@@ -1,0 +1,74 @@
+[
+  {
+    "stem": "mixed-roll7",
+    "prefix_odds_floor": 285706,
+    "rows": [
+      {
+        "trits": 142853,
+        "head_odd_cap": 142853,
+        "period_plus_tail_clock_cap": 71425,
+        "u_bits": 113209,
+        "v_bits": 113206,
+        "gcd": 1,
+        "u_sha256": "eed5f3b2484ddee49894ee93703d3ba76c835793a1044b8e15ee1aa38b4ccf99",
+        "v_sha256": "dc99c791d4e36f1f2691fde8458676aad17b6828c03b0e3dffef51502a9fce6b"
+      },
+      {
+        "trits": 214279,
+        "head_odd_cap": 71427,
+        "period_plus_tail_clock_cap": 107138,
+        "u_bits": 169812,
+        "v_bits": 169812,
+        "gcd": 1,
+        "u_sha256": "3323883ffe1be557aaf2c9a09ff6fb4e514510f85313073564f8b83ca67af208",
+        "v_sha256": "e6769fe2266e44b82d155ac6831a01863f8aa9d11dcb1ac5962eee4ae3c91426"
+      },
+      {
+        "trits": 285706,
+        "head_odd_cap": 0,
+        "period_plus_tail_clock_cap": 142851,
+        "u_bits": 226412,
+        "v_bits": 226415,
+        "gcd": 1,
+        "u_sha256": "db135fa88b2ed0f3785441ecd28f80b2ee2c4ce3a0e5bbed4d8b2f0863a802c9",
+        "v_sha256": "83b9967bcaa48f8b216a42232f7e2d8f311b3a6135fee2eb5724e64811d1d626"
+      }
+    ]
+  },
+  {
+    "stem": "mixed-roll10",
+    "prefix_odds_floor": 250495,
+    "rows": [
+      {
+        "trits": 125247,
+        "head_odd_cap": 125248,
+        "period_plus_tail_clock_cap": 62622,
+        "u_bits": 99255,
+        "v_bits": 99256,
+        "gcd": 1,
+        "u_sha256": "4a49f1c833e5b782cc0105804f0d5c99cdcb22865294322b72f4b5aa948ad419",
+        "v_sha256": "4d3bcaa7c901d5e314149c4e58cb235b90c1cab0597bfb16fe371972fd8331c1"
+      },
+      {
+        "trits": 187871,
+        "head_odd_cap": 62624,
+        "period_plus_tail_clock_cap": 93935,
+        "u_bits": 148884,
+        "v_bits": 148883,
+        "gcd": 1,
+        "u_sha256": "9f90b09c057c622777e8834c49b86ccd7c02469569349440b6959e0fa41fe42a",
+        "v_sha256": "b043d7da930abea08299fdad0d5c1472d8b249fa7d39090d93aa27b6d7c8ce49"
+      },
+      {
+        "trits": 250495,
+        "head_odd_cap": 0,
+        "period_plus_tail_clock_cap": 125246,
+        "u_bits": 198512,
+        "v_bits": 198510,
+        "gcd": 1,
+        "u_sha256": "6db67cb7d6c063e7382014692a1f4d8cc1bb9b9827b93549c32fb04dd433611a",
+        "v_sha256": "baf33a2380afa6da4448048c99879e44c7b3a3b20b5e489cba2934f35aaf14ba"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "s": 250500,
+  "d_bits": 397035,
+  "d_hex_sha256": "3fa0f9bf087612fc5c88c51299009f047e0a4c97bad966df6e1af3f830345a97",
+  "unit_mod9": 4,
+  "cofactor_mod6": 1,
+  "smaller_than_q": false
+}
