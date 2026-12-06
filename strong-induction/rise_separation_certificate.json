@@ -1,0 +1,150 @@
+{
+  "calibration": {
+    "ancestors": 15,
+    "automatic": 5,
+    "projected_contacts": 200
+  },
+  "control": {
+    "auto_starts": [
+      36028797018963967,
+      48038396025285289,
+      54043195528445951,
+      64051194700380385,
+      72057594037927934
+    ],
+    "first_descent_cap": 886,
+    "first_proper_clock": 82,
+    "common_state": 17055292031628452165216,
+    "target_odds": 63,
+    "visitor_clock": 79,
+    "visitor_odds": 62,
+    "b": 9007199254740991,
+    "q": 24019198012642645,
+    "lower_at_280": 161498335570867,
+    "lower_odds_at_280": 173,
+    "first_hit_b": [
+      543,
+      309
+    ],
+    "large_unit_targets_examined": 139,
+    "count_clock_pairs": 44135,
+    "candidate_last_small_replays": 2212187,
+    "small_sources_at_meeting": 210,
+    "first_contact_cofactors_with_clocks": [
+      {
+        "b": 1000799917193443,
+        "visitor_clock": 79,
+        "visitor_odds": 64,
+        "lower_first_clock": 53,
+        "lower_first_odds": 2
+      },
+      {
+        "b": 2811575076011209,
+        "visitor_clock": 90,
+        "visitor_odds": 70,
+        "lower_first_clock": 134,
+        "lower_first_odds": 52
+      },
+      {
+        "b": 9007199254740991,
+        "visitor_clock": 79,
+        "visitor_odds": 62,
+        "lower_first_clock": 543,
+        "lower_first_odds": 309
+      },
+      {
+        "b": 11847954229775629,
+        "visitor_clock": 100,
+        "visitor_odds": 75,
+        "lower_first_clock": 144,
+        "lower_first_odds": 57
+      },
+      {
+        "b": 16869450456067255,
+        "visitor_clock": 91,
+        "visitor_odds": 69,
+        "lower_first_clock": 398,
+        "lower_first_odds": 217
+      },
+      {
+        "b": 18978131763075667,
+        "visitor_clock": 88,
+        "visitor_odds": 67,
+        "lower_first_clock": 552,
+        "lower_first_odds": 314
+      },
+      {
+        "b": 19993422762746377,
+        "visitor_clock": 96,
+        "visitor_odds": 72,
+        "lower_first_clock": 140,
+        "lower_first_odds": 54
+      }
+    ]
+  },
+  "multipliers": {
+    "H": 610809,
+    "J": 610810,
+    "N": 223910979,
+    "first_level": 968139,
+    "floor_first_scale": 278853958,
+    "first_small_core_level": 1221499,
+    "strong_cover_numerator_over_N": 11,
+    "binary_residue": 1343145,
+    "binary_period": 8388608,
+    "normalized_words": [
+      "EEOOEOOEEEEEEEOEOEEEEEO",
+      "EOEOEOOEEOOEOOOEEEEOOEE"
+    ],
+    "normalized_counts": [
+      7,
+      11
+    ],
+    "m1_at_23_mod_2_to_64_and_counts": [
+      [
+        14377905574550939407,
+        12
+      ],
+      [
+        10368468725093989903,
+        8
+      ]
+    ],
+    "three_actual_members_replayed": true
+  },
+  "all_binary_classes": {
+    "binary_classes_at_23": 141341,
+    "binary_period": 8388608,
+    "bitmask_sha256": "8440b9c95d28a3bbfc39556e88d564aeb6987b541950a9ef1357be10f13ec847",
+    "first_balanced_cylinders_by_clock": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      3,
+      8,
+      19,
+      37,
+      76,
+      171,
+      360,
+      757,
+      1629,
+      3396,
+      7049,
+      14595
+    ],
+    "eleven_step_classes_mod_2048": [
+      885,
+      1452
+    ]
+  }
+}

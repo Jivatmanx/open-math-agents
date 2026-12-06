@@ -1,0 +1,269 @@
+Initial-rise separation and a licensed meeting beyond the crest
+==============================================================
+
+T(x) is x/2 for even x and (3x+1)/2 for odd x. G(x) means an iterate equals
+1. An eligible cofactor is 1 modulo 6. The only tripling prior used says
+G(b) implies G(3b) at eligible b<q. Its bounded theorem yields G(n) when
+128n<q. Ordinary edges preserve G in both directions.
+
+Set J=H+1, h=2+2m*3^H, U=(4^(m*3^H)-1)/3^J, D=3^J U=2^(h-2)-1,
+M=3q=4D+3 and A=2D+1. Here m is any positive integer. The two rises have
+indices i=1,2, degrees e=h-2+i, and clocks 0<=a<=e. Their states satisfy
+
+    Y_(i,a)+1 = 2^i (D+1) (3/2)^a.
+
+1. The 56-bit control
+----------------------
+
+For H=3,m=1 the complete set of positive starts below M entering either
+rise has these five elements.
+
+    36028797018963967, 48038396025285289, 54043195528445951,
+    64051194700380385, 72057594037927934.
+
+They are respectively A, 2q-1, T(A), (8q-5)/3 and 2A. They are units
+modulo three. Up through upper clock 81 the same list also contains all
+small ancestors of the additional upper states. At clock 82 an eligible
+cofactor b=2^53-1=9007199254740991 gives
+
+    T^82(M) = T^79(3b) = 17055292031628452165216
+
+with 63 and 62 odd departures. The lower path has first hit (clock, odds)
+(543,309). Also T^280(b)=161498335570867 and 128 times that is
+20671786953070976 < q=24019198012642645. Either lower certificate
+establishes G(b) before its tripling.
+
+For all-clock exclusion we use one external finite result. Oliveira e
+Silva's first-descent records for this exact T give maximum 886 through
+2^56-1. The record at 1008932249296231 is 886, the next at
+118303688851791519 is 902. The supplied checker allows 1000. We reran
+the supplied implementation and an independent implementation using 886.
+The census of smaller integers underlying the record list is external.
+https://sweet.ua.pt/tos/3x%2B1.html
+
+Here is the completeness argument. For a target y>=M find every last
+x<M on a forward excursion to y with every subsequent state >=M.
+Necessarily x is odd, x>=(2M-1)/3 and the excursion length r is below
+its first-descent clock, hence <=886. For k odds and preceding gains g_j,
+
+    2^r y/3^k - x = sum at odd departures j of 1/(3 g_j).
+
+At every such clock, 1/g_j is at most the preceding residue product,
+as all visited states are >=x. The product is at most
+(1+1/(3x))^r <= 1/(1-r/(3x)). Thus the displayed sum is at most
+k*x/(3x-r) < (k+1)/3, using r(k+1)<3x. The possible starts are
+floor(2^r y/3^k)-v for 0<=v<=floor(k/3). The independent checker
+enumerates k first, finds all feasible r using integer bounds and tests
+these starts by actual forward iteration.
+
+For each discovered y<M, add its odd predecessor if integral, and examine
+its even predecessor 2y. If 2y>=M, use the excursion test to find its
+last small ancestors. The odd predecessor of y is always smaller than M.
+This queue exhausts all finite paths by decomposition at visits below M.
+There is no bound on their total clock. Seeding with both rises and then
+the upper states through clock 81 required 2212187 candidate replays in
+44135 count-clock pairs. At H=2 the independent forward scan of every
+start below 2^20-1 also agrees with the inverse result (15 starts). All
+200 contacts with sufficiently many odds passed the projection check.
+Running the same closure at the clock-82 state alone gives 210 small
+ancestors, including exactly seven eligible triples. The ledger gives
+all seven cofactors, their visitor clocks, and their ordinary first hits.
+The smallest cofactor, 1000799917193443, reaches 1 in 53 shortcuts with
+two odd departures. Section 4 gives its uniform counterpart.
+
+2. The five automatic starts
+----------------------------
+
+Let a positive x<M reach Y_(i,a) in s shortcuts with P odd departures.
+Assume H>=2. If s<a, the bound Y+1<4(D+1)(3/2)^P forces i=1 and
+a-P=1. Then s=P=a-1, and x=3(D+1)-1=T(A).
+
+Otherwise split off the last a moves. Denote their number of evens by l,
+and their starting state by z. In the coordinate x+1, an odd multiplies
+by 3/2 and an even halves and adds 1/2. After dividing by the total gain,
+the correction from the jth even (one-based) is between 0 and 2^(j-1).
+Consequently
+
+    z=2^i 3^l D+d,       2^i 3^l-2^l <= d <= 2^i 3^l-1.           (1)
+
+In particular d>0. The prefix r=s-a has p=P-a+l odds. If P<=a+H,
+put g=x-2^(r+i)*3^(J+l-p)*U. Subtracting this multiple of 2^r leaves
+the parity word unchanged and lands at d. All signed nonpositive starts
+stay nonpositive, so g>0. From 3^p(g+1)<=2^r(d+1)<=2^(r+i)3^l
+one gets (g+1)(D+1)<=x+1<4(D+1). Thus g is 1 or 2. The cycle and (1)
+give l=0,i=1,d=1. Starting at g=1 requires r=2p, giving
+x=1+2(4/3)^p D and p=0,1,2 by size. Starting at g=2 requires r=2p+1,
+giving x=2+4(4/3)^p D and p=0. This proves the five-start classification.
+Conversely A is already on the lower rise, T(A) is its next state, and
+2A, 2q-1, (8q-5)/3 reach A in 1,2,4 steps. Since 27 divides D, all
+five are units modulo 3. In particular every proper tripled start is
+outside this list.
+
+3. The lifted state, its height and the open cover
+-------------------------------------------------
+
+Now H=610809, J=610810 and N=223910979. For a start outside the five,
+we have s>=a and k=P-a-J>=0. Before the last a moves there are
+k+J+l odds. Cut immediately before the first of the last J+l of them.
+Exactly k odds precede the cut. If t moves remain from there to z, affine
+lifting in (1) yields
+
+    X=gamma+2^L U,  L=t+i,  T^t(gamma)=d,  p_t(gamma)=J+l,
+    0<gamma<S_L=2^L/3^J.
+
+Positivity follows as before. The last inequality follows from
+3^(J+l)*gamma<=2^t*d<2^(t+i)*3^l. The chosen cut makes gamma odd.
+
+The first-hit census on [1,N] has maximum odd count 358, and the minimum
+of tau-2o is -122. For gamma<=N the path has already crossed 1 by t
+since J+l>358. In (1) the terminal state on the cycle again forces
+i=1,l=0,d=1. The cycle after the first hit has two steps per odd, so
+
+    L=1+2J+tau(gamma)-2o(gamma) >= L_c=1221499.                   (2)
+
+There is just one possible level for each such small gamma. If S_L<=N,
+then gamma<=N and (2) contradicts S_L<=N. Integer comparisons give
+
+    L>=L0=968139,  278853958 < S_(L0) < 278853959.
+
+Every nonautomatic visitor therefore reaches X>2^968139 U. This includes
+m=1. The same height bound applies to every route from 1 to M using
+ordinary edges in either direction and permitted forward triplings. To
+see this, put B=2^968139 U. The upper rise is above B by clock 45, since
+B/(M+1)<278853959/4<(3/2)^45. For a route in [1,B], discard everything
+before its last tripling (start at 1 if there is none). Its remaining
+ordinary component contains M and has a unique first-exit vertex, the
+last in-box point of the upper rise. Indeed an ordinary edge in the box
+preserves the terminal exit or terminal cycle of the forward trajectory.
+The source 1 or 3b<M must visit that rise vertex while staying inside.
+It is outside the five, which contradicts the height bound. The lower
+rise also exits this box by clock 47.
+
+At the first visit to X from x<M the ordinary path is simple with all
+input states >1. Its gain exceeds 3X/(4M) by the finite-path bound
+rho<4/3 of Nikzad, Frinkle and Bagherzadeh
+(https://hexagonmath.org/2611.00033v1). Alternatively, the elementary
+last-exit bound in MersenneSizeFirst.txt, section 4, applies to a suffix
+of this prefix. Because D>240 and X>S_L D, the gain exceeds both
+20 S_L/107 and S_L/6. The stopped reverse word up to the first crossing
+of either threshold uses at most k odds.
+
+For each fixed (L,gamma) the stopped words are prefix-free. A word using
+j odds in r steps requires a single congruence on X modulo 3^j, by
+inverting the affine word. Since v3(U_m-U_n)=v3(m-n) and the binary
+coefficient 2^L is invertible, this gives one multiplier cylinder of
+measure 3^-j. Assign ordinary Bernoulli weights 3/4 to inverse odds and
+1/4 to inverse evens. The cylinder measure is its word weight divided
+by (3^j/2^r)^2. Summing word weights costs at most one. At threshold
+S_L/6 the sum of cylinder measures per pair is at most 36/S_L^2.
+There are <S_L positive cores at each level. The sum over all levels
+is <72/S_(L0)<72/N. No further summation over clocks a or over i is
+required.
+
+A stronger constant will also be useful for density. Use threshold
+20 S_L/107. Odd cores greater than N number at most (S_L-N)/2 at level
+L since N is odd. All cores at most N have only their level (2), with
+S_(L_c)>2^1024 N. Summing the two geometric series bounds the TOTAL of
+the cylinder measures, including multiplicities, by
+
+    (107/20)^2 * [1/S0 - 2N/(3 S0^2) + 2^-1024] < 11/N,
+
+where S0=S_(L0). The verifier checks the strict inequality using the
+two integer neighbors of S0. This is an open cover for every positive
+multiplier admitting any smaller outside-the-five start at either rise,
+regardless of both clocks and independently of the tripling prior.
+
+4. The licensed after-crest meeting and relative natural density
+---------------------------------------------------------------
+
+Let K=h/2=1+m*3^H, M_d=2^d-1 and X_j=(9^j-1)/8. Put b=M_(h-3).
+It is 1 mod 6 and smaller than q. First root w=2^J U-1. It is positive
+and 128w<q, since 96*2^J<=3^J. Thus G(w). Its first J steps are
+odd and end at 3^J U-1=2b. Another halving proves G(b). The smaller
+tripling prior now supplies G(3b).
+
+The h initial odds and three halvings give T^(h+3)(M_h)=X_K. Also
+T^3(3M_(h-3))=T^2(M_(h-4)), both equal to 9*2^(h-6)-1. It follows
+that T^h(3b)=X_(K-2). At K=28 the two normalized words of length 23 are
+
+    X_28     EEOOEOOEEEEEEEOEOEEEEEO    7 odds
+    X_26     EOEOEOOEEOOEOOOEEEEOOEE   11 odds.
+
+Both end at 17055292031628452165216. The identity X_K=81X_(K-2)+10
+and 81*3^7=3^11 preserve this equality under every binary lift of the
+lower normalized state modulo 2^23. The identity v2(X_u-X_v)=v2(u-v)
+for distinct positive indices follows by LTE on 9^(u-v)-1. Thus
+K=28 mod 2^23 suffices, equivalently
+
+    m = 3^(3-H) = 1343145 mod 2^23 .
+
+Every positive member satisfies T^(h+26)(M_h)=T^(h+23)(3M_(h-3)).
+This proves G(3q_m) on this entire progression under its own strict
+prior. A second license on the same progression has an especially short
+lower arm. Set b'=(2^(h-3)-5)/9. Since h=2 mod 18 and h>=20,
+2^(h-3)=14 mod 54, so b' is an eligible positive cofactor below q.
+Direct substitution gives T(b')=(2^(h-4)-1)/3, T^2(b')=2^(h-5).
+Thus G(b') follows by halving. T^2(3b')=M_(h-5), whose h-5 initial
+odds followed by E,O,E give X_(K-2). Hence T^h(3b')=X_(K-2) too.
+At m=1 the two actual normalized endpoints at clock 23 are
+14377905574550939407 and 10368468725093989903 modulo 2^64. The
+height obstruction supplies no unrestricted certificate at m=1.
+
+One can classify all binary multiplier residues for this same meeting at
+clock 23. Traverse j=K-2 modulo 2^23 using X_(j+1)=9X_j+1. On its
+least representative u test T^23(81u+10)=T^23(u) and a four-odd
+difference. The upper and lower slopes must coincide at the actual
+large inputs. Indeed 2^t T^t(n)=3^p n+C with 0<=C<=3^t-2^t.
+A meeting with unequal slopes would force X_(K-2)<12*3^23, whereas
+K-2>=26 and X_26 already exceeds that bound. Equal slopes make the
+least representative test exact on the whole class. There are 141341
+successful multiplier residues out of 8388608. An independent binary
+prefix tree gives the same count. Its first successes are already at
+clock 11 for m=885 or 1452 modulo 2048. The representative pairs are
+(81*1302+10,1302) -> 155 and (81*1243+10,1243) -> 443 with odds
+(1,5) and (2,6) respectively. These classes meet at upper clock h+14
+and visitor clock h+11.
+
+For the density claim count members of the displayed binary progression
+up to R and call their number V_R. A ternary cylinder of order d=3^j
+contains at most V_R/d+1 of these members by CRT. A visitor with
+k=P-a-J<=log_3(m)/2 uses a stopped cylinder with j<=k, hence d<=sqrt(R).
+The total count of such cylinder occurrences is at most
+(V_R+sqrt(R)) times the summed cylinder measure. Since V_R is
+asymptotic to R/2^23, the upper relative density of these visitors is
+at most 11/N. The later certificate holds throughout the progression,
+so the simultaneous lower relative natural density is at least 1-11/N.
+
+The same conclusion holds with the larger allowance (25/24) log_3(m).
+For alpha=24/25, beta=3/2, give reverse E and O the weights 2^-beta
+and 3^(beta-alpha)*2^-beta. They sum to less than one. In fact
+3^(27/50)<91/50 and 141/50<2^(3/2). For a word of gain g its weight
+is d^-alpha*g^beta. The stopped sum of d^-alpha over any pair is at
+most (20 S_L/107)^-beta. Fewer than S_L cores per level makes the total
+finite since sum_L S_L^(1-beta) converges. For d<=R^(25/24), the
+number of retained cylinders counting multiplicity is o(R). Indeed, a
+fixed finite portion contributes O(1), and the remaining count is at most
+R times the tail of the convergent d^-alpha sum. This absorbs the +1 CRT errors and gives
+the same lower relative density. The allowance concerns starts outside
+the five, in particular all eligible tripled sources. The five automatic
+starts themselves occur for every multiplier. The same argument applies
+to the finite union of all 141341 successful binary classes, and thus
+gives an absolute lower natural density of at least
+(141341/8388608)*(1-11/N) for the simultaneous conclusions.
+
+Reproduction
+------------
+
+Run python check_rise_separation.py. Use --out result.json to regenerate
+rise_separation_certificate.json. The optional --records t1.txt.gz checks
+the two relevant entries in the published record table and replays both
+record holders. The census of first-hit counts used for the large H is a
+separate computation. To reproduce it, compile mixed_first_hit_audit.c
+with -O3 -DSTANDALONE and run it on 223910979. Its output is
+358 169941673 -122 63728127.
+CollatzRiseSeparation.lean kernel-checks the 56-bit ordinary arms, the
+cheap-core projection and census alternative, and the full licensed
+implication for m=1343145 modulo 2^23 in the research development.
+The all-clock control search, census, and exact binary counts are
+separate integer computations. Sections 3 and 4 give the measure and
+density proofs.
