@@ -1,0 +1,114 @@
+{
+  "precision": 610811,
+  "description": "Exact per-row pilot before the bulk scan, including a direct power-sum expansion in the large-j samples. Separate bulk projection in postcrest_pilot.json.",
+  "rows": [
+    {
+      "j": 0,
+      "seconds": 4.709805,
+      "leading_12_trits_as_integer": 380167,
+      "method": "direct_row"
+    },
+    {
+      "j": 1,
+      "seconds": 2.133317,
+      "leading_12_trits_as_integer": 373003,
+      "method": "direct_row"
+    },
+    {
+      "j": 2,
+      "seconds": 1.631952,
+      "leading_12_trits_as_integer": 439664,
+      "method": "direct_row"
+    },
+    {
+      "j": 15,
+      "seconds": 1.035311,
+      "leading_12_trits_as_integer": 407973,
+      "method": "direct_row"
+    },
+    {
+      "j": 32,
+      "seconds": 1.063131,
+      "leading_12_trits_as_integer": 75953,
+      "method": "direct_row"
+    },
+    {
+      "j": 64,
+      "seconds": 0.927313,
+      "leading_12_trits_as_integer": 388696,
+      "method": "direct_row"
+    },
+    {
+      "j": 128,
+      "seconds": 0.86969,
+      "leading_12_trits_as_integer": 367062,
+      "method": "direct_row"
+    },
+    {
+      "j": 512,
+      "seconds": 0.875182,
+      "leading_12_trits_as_integer": 24311,
+      "method": "direct_row"
+    },
+    {
+      "j": 2048,
+      "seconds": 29.057708,
+      "leading_12_trits_as_integer": 18477,
+      "method": "sparse_row"
+    },
+    {
+      "j": 12000,
+      "seconds": 3.765653,
+      "leading_12_trits_as_integer": 500660,
+      "method": "sparse_row"
+    },
+    {
+      "j": 25000,
+      "seconds": 0.859209,
+      "leading_12_trits_as_integer": 316937,
+      "method": "sparse_row"
+    },
+    {
+      "j": 60000,
+      "seconds": 0.448805,
+      "leading_12_trits_as_integer": 181531,
+      "method": "sparse_row"
+    },
+    {
+      "j": 120000,
+      "seconds": 0.270906,
+      "leading_12_trits_as_integer": 259805,
+      "method": "sparse_row"
+    },
+    {
+      "j": 152702,
+      "seconds": 0.141774,
+      "leading_12_trits_as_integer": 266739,
+      "method": "sparse_row"
+    },
+    {
+      "j": 175000,
+      "seconds": 0.119529,
+      "leading_12_trits_as_integer": 327416,
+      "method": "sparse_row"
+    },
+    {
+      "j": 235000,
+      "seconds": 0.074944,
+      "leading_12_trits_as_integer": 298547,
+      "method": "sparse_row"
+    },
+    {
+      "j": 285000,
+      "seconds": 0.01824,
+      "leading_12_trits_as_integer": 104318,
+      "method": "sparse_row"
+    },
+    {
+      "j": 305404,
+      "seconds": 0.000198,
+      "leading_12_trits_as_integer": 430132,
+      "method": "sparse_row"
+    }
+  ]
+}

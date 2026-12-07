@@ -1,0 +1,391 @@
+The post-crest target at the actual multiplier
+==============================================
+
+H=610809, A=3^H, h=2A+2, M=3q=2^h-1 and K=h/2. T(n) is n/2 at even n
+and (3n+1)/2 at odd n, also on signed integers when specified. G(n) means
+that n reaches 1. Each prospective tripling has 0<b<q, b=1 modulo 6,
+and an antecedent G(b). The smaller-tripling prior supplies G(3b) once
+G(b) is established. All counts in the reduction below include the
+departures THROUGH THE ARRIVAL AT Y.
+
+A. Reduction for arbitrary words
+--------------------------------
+
+The h initial odds of M end at 3^h-1. Three halvings give X_K.
+The two words EEOEEEE and EOOEOEEOOO give
+
+  Y=T^7(X_K)=(3^(h+1)+29)/1024=T^10(3^(h-5)-5).
+
+Indeed h=72 modulo 256 and 3^256=1 modulo 1024, so one can check the
+words at h=72. On increasing the representative of 3^(h-5) by 1024z,
+the lower landing increases by 3^6 z. The upper start increases by
+128*3^5 z and its word has one odd, giving the identical increment.
+
+Here are all ten-step predecessors of Y. A row denotes 3^(h+1-p)-c
+and its departures in forward order.
+
+       c   p   word
+     -29   0   EEEEEEEEEE
+      -9   1   EOEEEEEEEE
+      -7   1   EEEOEEEEEE
+      -2   2   OEEOEEEEEE
+      -1   2   EEOOEEEEEE
+       0   3   OEOOEEEEEE
+       1   1   EEEEEOEEEE
+       1   2   EOEEEOEEEE
+       2   7   OOOEOEEOOO
+       3   2   EEEOEOEEEE
+       4   6   OOOEEEEOOO
+       5   6   EOOEOEEOOO
+       6   5   OOEOEEEEOO
+      11   5   EOOEEEEOOO
+      12   5   OEEEOEEOOO
+      13   5   EEOEOEEOOO
+      16   4   OOEEEEEEOO
+      17   4   EOEOEEEEOO
+      19   3   EOOEEEEEEO
+      20   3   OEEEOEEEEO
+      21   3   EEOEOEEEEO
+      30   4   OEEEEEEOOO
+      31   4   EEOEEEEOOO
+      33   1   EEEEEEEOEE
+      35   4   EEEEOEEOOO
+      47   3   EOEEEEEEOO
+      49   3   EEEOEEEEOO
+      51   4   EEEEEEOOOO
+      54   2   OEEEEEEEEO
+      55   2   EEOEEEEEEO
+      57   3   EEEEEOEEOO
+      59   2   EEEEOEEEEO
+      75   2   EEEEEEOEEO
+      89   3   EEEEEEEOOO
+     139   2   EEEEEEEEOO
+     161   1   EEEEEEEEEO
+
+To generate the table, at denominator 2^L the even inverse keeps (c,p).
+The odd inverse exists exactly when 3 divides c+2^(L-1), and then
+replaces the pair by ((c+2^(L-1))/3,p+1). Start at (-29,0),L=10.
+The machine-readable table and a second inverse tree on the positive
+sample h=72 are in the reduction checker. Every actual start is positive.
+
+Let x=3b<2^h-1. In each of the following inequalities P counts all odds
+from x through Y. Write p10 for the odds in its last ten moves.
+
+(1) For t<=10, T^t(x)+1 <= (3/2)^10 2^h < Y+1, since (3/2)^h>3^9.
+
+(2) Put g=h+1-p10, delta=max(0,P-h-1). Stop at the delta-th odd (zero
+    steps for delta=0), obtaining x'. There are at least delta odds
+    before the terminal word. The remaining r moves to 3^g-c have p odds,
+    0<=p<=g. Each odd multiplies x+1 by 3/2 and an even never increases
+    x+1. Hence x'+1 <= (3/2)^delta 2^h with delta<=9h/10.
+
+(3) Set y=x'-2^r*3^(g-p). Subtracting 2^r times an integer preserves
+    the first r parities, and subtracts 3^p times that integer at the
+    landing. Thus T^r(y)=-c. For c>=1, y=-w with w>=1 because positive
+    inputs stay positive and 0 is fixed.
+
+(4) Up to the first hit of -c the inputs are distinct, by determinism.
+    Every visited odd magnitude before that hit is at least 2, since
+    magnitude 1 is fixed. If the d odd magnitudes are
+    sorted as v_1<...<v_d then v_i>=i+1. Thus
+
+       product_i (1-1/(3v_i)) >= product_i i/(i+1)
+                                 =1/(d+1) >=1/(g+1).
+
+(5) After that hit, ending again at -c uses n complete periods. For a
+    nonperiodic -c one has n=0. The product on one period of length L
+    with o odds is R=2^L/3^o by telescoping the signed magnitudes. Replaying
+    all positive c in the table until repetition gives exactly
+    (c,L,o,R)=(1,1,1,2/3),(5,3,2,8/9),(17,11,7,2048/2187),
+    (55,11,7,2048/2187) for periodic endpoints. The other rows have
+    a nonempty transient. Multiplying (4) by the period products gives
+
+       2^r 3^(g-p) >= w 3^g R^n/[c(g+1)].
+
+(6) Consequently x'+1 >= D0=3^g R^n/[c(g+1)]. For D0>=1 this follows
+    from w D0-w+1-D0=(w-1)(D0-1)>=0. For D0<=1 it follows from x'>0.
+
+(7) If c<0, y is positive and 2^r |c|>=3^p y>=3^p. Thus
+    x'+1>=3^g/|c|. If c=0 the only signed ancestor is 0, so p=0
+    and x'=2^r 3^g. These rows satisfy the weaker bound
+    x'+1>=3^g/[161(g+1)] with n=0.
+
+(8) Since h-6<=g<=h+1 and |c|<=161, (2) and (6)-(7) give
+
+       (3/2)^(h/10) R^n <= 161*3^6*(h+2).
+
+(9) For c!=1, substitute the least possible periodic factor 8/9, also
+    using n=0 for a nonperiodic endpoint. Then
+
+       n >= [h log(3/2)/10 - log(161*3^6*(h+2))]/log(9/8).
+
+    The coefficient of h is between 0.3442474 and 0.3442475.
+    In particular n>h/3 at this H. The fully integer verification uses
+    (2^27/3^17)^20>2. At n<=h/3 the left side of (8) exceeds 2^(h/600),
+    which exceeds its right side by the integer bit-length comparison.
+
+(10) In either 11-step period 7n<=p<=g<=h+1, hence n<h/3. This rules
+     out c=17 and 55. The nonperiodic rows also contradict (9). The
+     only remaining noncrest row is c=5, p10=6 and g=h-5.
+
+(11) At the FIRST hit of -5 the remaining signed word is (OOE)^n.
+     Lifting at that exact clock gives actual state
+
+       2^(3n)*3^(g-2n)-5 = W_j = 3*8^(A-2-j)*9^j-5.
+
+     Indeed the first part has p-2n odds, so its shift there is
+     2^(3n)*3^(g-p)*3^(p-2n). Each block obeys T^3(8v-5)=9v-5
+     with word OOE. Since g=2A-3 and 2n<=g, n<=A-2. With n>h/3,
+     j=A-2-n satisfies 0<=j<=A/3-3.
+
+The two crest rows are real alternatives. In (6) use c=1 and R=2/3.
+For the specified ten-step predecessor this gives the further bound
+
+ (12)  n >= h/10 - log_(3/2)(3^(h-g)*(g+1)) > 1 .
+
+There are n consecutive actual odds just before 3^g-1. In particular the
+even last edge from 2(3^g-1) is impossible under this budget. For any
+earlier visit to either crest using at most 19h/10 odds, repeat (2) with
+delta=max(0,P_crest-g). The bound (12) then loses at most one additional
+odd, and still excludes the even last edge. Its odd suffix starts at
+2^n 3^(g-n)-1 on the initial rise of 2^g-1.
+
+The previously published CollatzRiseVisitorBlocks.surplus applies to both
+complete rises, including their endpoints. It requires at least a+H+1
+odd departures by target clock a. CollatzMixedExcess.larger_numeric and
+the first-hit census strengthen this to a+610855 and 357327 evens.
+MersenneRiseSeparation.txt, section 3, forces a nonautomatic visitor to
+exceed height 2^968139 U_1, where U_1=(2^(h-2)-1)/3^(H+1). These
+results count all entry edges. None is
+an unrestricted pointwise exclusion of either crest at this H. The lower
+rise is covered because 2^(h-1)=2+2*3^(H+1)*U_1. The complete five-start
+small-ancestor exclusion in section 1 of that note is for H=3.
+The exact reference versions are
+https://github.com/Jivatmanx/open-math-agents/blob/375fe60d81cfe2aae4c34ea73d40e0ad581e7d29/strong-induction/CollatzRiseVisitorBlocks.lean
+https://github.com/Jivatmanx/open-math-agents/blob/375fe60d81cfe2aae4c34ea73d40e0ad581e7d29/strong-induction/CollatzMixedExcess.lean
+https://github.com/Jivatmanx/open-math-agents/blob/375fe60d81cfe2aae4c34ea73d40e0ad581e7d29/strong-induction/MersenneRiseSeparation.txt
+
+B. All O^s E^d entrances into the chain
+--------------------------------------
+
+This test allows all clocks and every 0<=j<=A-2. Write W=W_j. A candidate
+has 3b=2^s u-1 and 2^d W+1=3^s u. Here s>=1 by size and oddness of
+3b. Necessarily 3 does not divide u because 3b+1=1 mod 3. Hence s is
+the full valuation of 2^d W+1 and d is odd since W=1 mod 3.
+
+(13) Put alpha=log_2(9/8) and lambda=1/log_2(3/2). Since
+     V=W+5=3*8^(A-2)*(9/8)^j, write log_2 W=log_2 V-epsilon with
+     0<epsilon<10^-12 (already at A>=27). Using 2^s u<2^h implies
+     s<h and 2^d W+1=(3/2)^s 2^s u<3^h. Taking logs gives
+
+       d < alpha*(A-j)+6+log_2(3)+epsilon
+         < 0.16993*(A-j)+7.585 < A.
+
+(14) Again from 2^s u<2^h,
+
+       s > lambda*(A+d+alpha*j-8+log_2(3)-epsilon)
+         > 1.7095*(A+d+0.16993*j)-10.97 > A.
+
+     The upward rounding of the j coefficient needs care. Use j<=A,
+     lambda>1.7095, and lambda*(1+alpha)=2>1.7095*(1+0.16993).
+     The checker bounds the logarithms by rational atanh sums.
+
+(15) For d=2e+1, v3(5*2^d-1)>=P+1 precisely when
+     e=e_* mod 3^P, e_*=-log(10)/log(4). This uses ord_(3^(P+1))(4)=3^P.
+     The stored exact residues give 2*(e_* mod 3^H)+1>=A and
+     2*(e_* mod 3^(H-1))+1<A. Thus the maximum valuation at 1<=d<A
+     is H. As s>A, the two terms
+
+       2^d W+1 = 2^d 3^(2j+1) 8^(A-2-j) - (5*2^d-1)
+
+     must have the same valuation, giving 2j+1=v3(5*2^d-1). Even the weaker
+     upper bound H+1 gives j<=305404 since H is odd.
+
+(16) By LTE, 8^A=-1 mod 3^(H+2). Multiplying the preceding identity by
+     8^(j+2) yields the necessary congruence
+
+       (5*8^(j+2)+3*9^j)*2^d = 8^(j+2) mod 3^(H+3+2j).
+
+     Here s>A>H+3+2j after (15). Put x_j=3^(2j+1)/(320*8^j).
+     The least representative of the unique e-class at P_j=H+2+2j is
+     E_j=e_*-log(1+x_j)/log(4) mod 3^P_j. The strict integer window is
+
+       e <= floor((16993*(A-j)+658499)/200000).
+
+     If a lower-precision least representative is already above this
+     window, every lift fails. The size window is necessary, not sufficient.
+
+Exact computation
+-----------------
+
+First P=610811 (H+2) was tested at j=0,1,2. Their first twelve trits, as
+integers out of 531441, were 380167,373003,439664. Each fails. The
+individual sample timings covered j=0 through 305404. Five bulk timing
+windows of width 2048 took between 1.35 and 2.13 seconds. The conservative
+projected runtime was 3737.57 seconds, below the 24-hour stop. The
+initial pass over all 305405 rows rejected 302504 of them. Of the other
+2901 rows, the least j was 102. Only these rows were tested at P=610827.
+All 2901 failed there. Both precisions are at most the corresponding
+P_j, and no full-window candidate survived. The run took 363.20 seconds.
+No benchmark W_j, 2^h, or 3^h was materialized.
+
+The ledger is postcrest_entrances.json. Its rows are indexed by j. A
+record [P,t,v] with t positive certifies E_j mod 3^P >= v*3^(P-t), and
+that lower bound exceeds the legal window. The file gives the stage
+memberships, precision, source hashes, command and timings. The exact
+least residues of e_* at H and H-1 are in postcrest_constants.json as
+big-endian hexadecimal with SHA-256. Direct modular powering checks the
+constants and representative row logarithms through 4096 trits.
+
+To produce the rigorous leading bounds, set Q=3^P and C=3/log(4).
+The k-th signed Taylor contribution to E_j is
+
+       (-1)^k C*3^((2j+1)k-1) / (k*5^k*2^((3j+6)k)).
+
+Its valuation is (2j+1)k-1-v3(k). Terms of valuation >=P are zero.
+For 4j+2>=H+3 only k=1 is needed at the initial precision.
+With guard G satisfying 3^G>2(P+2), truncate at (2j+1)k<=P+G.
+For k<=P+G the justification is v3(k)<G. Beyond that range
+k-1-floor(log_3 k) is nondecreasing. The code uses extra guard trits.
+
+The main pass streams n=(2j+1)k and the least residue
+z=C*3^(n-1)/2^floor(3n/2) modulo M=Q*3^G. The residual denominator is
+k*5^k*2^ceil(9k/2). Choose the least nonnegative carry v so z+vM is
+divisible by this denominator. Its 3-primary factor divides both terms.
+CRT supplies the carry for the remaining factors. Dividing z+vM by the
+denominator now gives the residue of the unsigned Taylor term modulo Q.
+The implementation uses certified fractional intervals for its ratio to Q.
+The high-bits estimate of z/M is downward rounded with error <2 units
+at its extended precision, since numerator and denominator are truncated
+with six guard bits. At 80 output bits each signed term therefore has
+width <=2 units. Intervals are added on the circle, with exact evaluation
+for a wrap or an undecided boundary. A rejection lower bound is emitted
+only if the least residue is provably above the strict size window.
+An independent implementation recomputed all 305405 published lower
+bounds and the 2901 prefilter memberships in 836.68 seconds. It indexed
+the geometric powers by j*k, used direct division by the full denominator
+and evaluated the constant logarithms by different rational expansions.
+Neither precision required a boundary fallback in that independent run.
+
+For a hypothetical full survivor, write R=2H+4. Since -8=1-9,
+8^A=-1-A log(-8) mod 3^R. At a full-row hit the two linearizations give
+
+       2^d W_j+1 = -(e-E_j) log(4) - A log(-8)*x_j/(1+x_j) mod 3^R.
+
+Indeed 10(1+x_j)4^e=exp((e-E_j)log4), whose error from its linear
+approximation has valuation >=2(P_j+1)>=R. This estimate also permits
+replacing that exponential by one in the term containing 8^A+1.
+A nonzero residue determines the exact valuation, to compare with (14).
+A zero residue is the required stop at R. The benchmark did not need
+this branch. In small controls its predictions are checked against
+modular powering on deliberately unwindowed full-row hits. A genuine
+candidate would also require 2^s u=4 mod 9 and 2^s u<2^h. Then
+T^s(b)=u and s>=9 implies 128u<q, licensing b before its triple.
+
+C. Scope and the finite-precision barrier
+----------------------------------------
+
+1. Visitors using more than 19h/10 odds to Y are outside the reduction.
+2. Arbitrary-prefix attachments to the exact W_j remain open for EVERY
+   0<=j<=A/3-3. The cutoff j<=305404 used the two-block form and does
+   not transfer. The two-block exclusion alone gives no claim of G(Y),
+   G(3q), or G(3^(h-5)-5).
+3. Both genuine crest alternatives remain open at the actual multiplier.
+   Under the odd budget the visits in the c=1 rows require a long odd
+   tail, including exclusion of an even last edge by (12). The earlier
+   height, count and multiplier-density results do not rule out that tail.
+
+The proposed expected count is HEURISTIC. In its model summing
+(2^h/W_j)^2 over j gives approximately
+2^(16-2A)/9 times sum_(j>=0)(8/9)^(2j) = (18/17)*2^(-2A+15).
+It gives no pointwise exclusion.
+
+Barrier with actual licensed neighbors. Fix the present H, any allowable j,
+and precisions 0<=alpha<=A/24 and 1<=beta<=H-4. There exists a positive
+Z' strictly above W_j, congruent to it modulo 2^alpha*3^beta, with a
+genuinely licensed two-block visitor at this same q. Its prefix odds fit
+the budget that would remain after charging 2n+6 odds for the exact tail.
+
+Choose 1<=d<=2*3^(beta-1)<A/100 with 2^d W_j=-1 mod 3^beta, using the
+order of 2. Choose s=ceil(7A/4+3j/8). CRT imposes
+
+       u = 3^(-s)(1+2^d W_j) mod 2^(d+alpha),  u = 4*2^(-s) mod 9.
+
+Take the first such u strictly above T0=(2^d W_j+1)/3^s. The step in
+u is 9*2^(d+alpha). Put Z'=(3^s u-1)/2^d. Then
+
+       0 < Z'-W_j <= 9*2^alpha*3^s,   Z'=W_j mod 2^alpha*3^beta.
+
+For size, 2^(3A-5+j/6)<W_j<2^(3A-4+j/5), and 19/12<log_2(3)<8/5.
+Thus log_2(W_j/3^s)>A/5-13j/30-7>A/18-7. This exceeds alpha+log_2(9).
+It follows that T0>9*2^(d+alpha) and u<2T0. Furthermore
+
+       log_2(2^s u) < 3A-2+d+j/5-(7/12)s
+                     <= 2A-2-13A/1200 < h-7.
+
+So b=(2^s u-1)/3 is 1 mod 6 and 128b<q. First apply the cutoff to b,
+then license its triple, which reaches Z' in s odds and d halvings.
+Also s+2n+6 <= 15A/4-13j/8+3 < 19h/10. This establishes an explicit
+limit of tests that use only the indicated endpoint digits and coarse
+size and odd-budget inequalities. It does not substitute Z' for W_j.
+
+There is also an unrestricted residue-graph barrier at every fixed
+modulus 2^a*3^b. Increase a,b to at least one if necessary. Every ternary
+unit target class can be reached from the class of the licensed source 3
+in the quotient graph, with arbitrarily high formal multiplicative gain.
+Use the initial a parity digits of 3, followed by s odds and d evens,
+where s>=b and 2^d W=-1 mod 3^b. Every prescribed finite parity word
+specifies one binary input residue. Additional binary source digits
+can prescribe the final a binary digits, since the affine slope after
+removing the binary denominator is odd. The initial a digits already
+give source 3 mod 2^a. Use CRT to make the positive source also
+3 mod 3^(b+1). The last s odds force output -1 mod 3^b before the
+halvings. Increasing s gives arbitrary word gain. This obstructs a cut
+in the residue graph. It does not identify the concrete orbit from 3.
+
+The literal assertion that NO finite computation can decide the bounded
+geometric question at this fixed H would be false. For any positive
+prefix from x<2^h with p odds ending at y, 2^r y<=4^p x. Thus
+r<h+2p, and p is bounded under the stated budget. Finitely many j,
+sources and words remain in principle, although the exhaustive bound
+is immense. Without an odd budget, under the prior the orbits of every
+actually licensed 3b are finite through first hit of 1, followed by the
+1,2 cycle. If that finite union misses the finite set of exact W_j, a
+modulus larger than all the values separates those two enumerated sets.
+This finiteness alone provides no effective uniform catalogue of licenses
+or stopping clocks. Neither barrier proves nonconvergence.
+
+Reproduction and independent checks
+-----------------------------------
+
+The three production commands, from the directory containing the scripts,
+are
+  python -B -u postcrest_ternary.py --early .
+  python -B -u check_postcrest_entrances.py --pilot --pilot-file postcrest_pilot.json
+  python -B -u check_postcrest_entrances.py --scan --pilot-file postcrest_pilot.json --constants-file postcrest_constants.json --out postcrest_entrances.json
+The pilot enforces the 24-hour stop. Timing data in regenerated JSON files
+may differ. If regenerating the constants, regenerate the linked ledger.
+The fast benchmark runs used python-flint. Standard Python integers
+implement the same integer operations.
+
+For the independent congruence audit run
+  python -B -u verify_postcrest_ledger.py --all --out postcrest_independent_audit.json
+This implementation uses m=j*k, C*(9/8)^m and direct integer division
+by k*320^k, followed by the factor 3^(k-1). The logarithm constants are
+computed using the series for -log(1-3/4) and -log(1-9/10). It checks
+the earlier passing precisions and each recorded rejection lower bound.
+The other local commands are
+  python -B check_postcrest_reduction.py --out postcrest_reduction.json
+  python -B postcrest_controls.py --out reproduced_controls.json
+The latter checks 48417720 pairs with all d<A, 0<=H<=8, the modular
+survivor formula on forced unwindowed candidates, and six explicitly
+rooted near-target controls. Supplying --supplied mersenne_postcrest_cycle.py
+also runs the original valuation_cut and compares both full stored
+residues. It took 5.80 seconds when instrumented in this run.
+
+CollatzPostcrestCycle.lean checks the actual seven- and ten-step meeting,
+the product inequality for the sorted first-hit magnitudes, the exact
+period factors through their lengths and odd counts, the signed first-hit
+affine lift, and the arbitrary-length translated OOE chain. The written
+proof supplies the remaining deductions. The row enumerations and large
+ternary calculations are exact integer computations.

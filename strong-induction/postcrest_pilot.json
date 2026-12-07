@@ -1,0 +1,42 @@
+{
+  "samples": [
+    {
+      "first_product_index": 10000,
+      "width": 2048,
+      "terms": 5153,
+      "used_indices": 2032,
+      "seconds": 1.3487830000231043
+    },
+    {
+      "first_product_index": 150000,
+      "width": 2048,
+      "terms": 7820,
+      "used_indices": 2047,
+      "seconds": 1.4161074999719858
+    },
+    {
+      "first_product_index": 300000,
+      "width": 2048,
+      "terms": 8526,
+      "used_indices": 2048,
+      "seconds": 1.5794072999851778
+    },
+    {
+      "first_product_index": 450000,
+      "width": 2048,
+      "terms": 8949,
+      "used_indices": 2047,
+      "seconds": 1.853628100012429
+    },
+    {
+      "first_product_index": 600000,
+      "width": 2048,
+      "terms": 9269,
+      "used_indices": 2048,
+      "seconds": 2.125048899964895
+    }
+  ],
+  "wall_seconds": 13.435430800018366,
+  "projection_seconds": 3737.569433033309,
+  "model": "four dense-pass equivalents at slowest sampled rate plus 1200 seconds"
+}
